@@ -1,0 +1,71 @@
+{
+  "project_info": {
+    "project_number": "916965252523",
+    "project_id": "summer-abode-klhpf",
+    "storage_bucket": "summer-abode-klhpf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:916965252523:android:31cc41df2214528cacc6ee",
+        "android_client_info": {
+          "package_name": "com.aistudio.laboshipper.vnkqtx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "916965252523-4da0j0o5jn1tckrjbrpmrb66b6n54co6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.laboshipper.vnkqtx",
+            "certificate_hash": "25f6b599bd49647323477e5bfb5dd934af780aa8"
+          }
+        },
+        {
+          "client_id": "916965252523-9fsrsg3791oceha8j5hgar6a484flt99.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.laboshipper.vnkqtx",
+            "certificate_hash": "f6f7d839d7c81667eaae4f66d30f1d252b8338ae"
+          }
+        },
+        {
+          "client_id": "916965252523-fns5s52ofcqf9dt8ceia2cv9icokmuj9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.laboshipper.vnkqtx",
+            "certificate_hash": "92816ebe27ea79c572d9f73a3ac9a0eb08a227a0"
+          }
+        },
+        {
+          "client_id": "916965252523-n10eocajr1bohd3lre5nc98f3l9ih2v9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.laboshipper.vnkqtx",
+            "certificate_hash": "ef76d6f553d95142413173701246cdf6f6889a62"
+          }
+        },
+        {
+          "client_id": "916965252523-bvmj8b6j2ckkj0farl2kk8hfv1dq7gsl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3oT_SIuSlNzaLkobDb9owS4Vsq3Wnka0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "916965252523-bvmj8b6j2ckkj0farl2kk8hfv1dq7gsl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
