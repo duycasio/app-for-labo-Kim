@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "Shipper": {
+      "title": "Shipper",
+      "description": "Thông tin tài khoản shipper, trạng thái khóa/hoạt động, FCM token và tọa độ GPS trực tuyến.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID của shipper."
+        },
+        "name": {
+          "type": "string",
+          "description": "Tên hiển thị của shipper."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Số điện thoại liên hệ của shipper."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email tài khoản shipper."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Hoạt động", "Khóa"],
+          "description": "Trạng thái tài khoản shipper do văn phòng quản lý."
+        },
+        "fcmToken": {
+          "type": "string",
+          "description": "Firebase Cloud Messaging token mới nhất của thiết bị shipper."
+        },
+        "lat": {
+          "type": "number",
+          "description": "Vĩ độ GPS hiện tại."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Kinh độ GPS hiện tại."
+        },
+        "isOnline": {
+          "type": "boolean",
+          "description": "Trạng thái Trực tuyến / Nghỉ ca của shipper."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm tạo hồ sơ (serverTimestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm cập nhật gần nhất (serverTimestamp)."
+        }
+      },
+      "required": ["uid", "name", "status", "isOnline", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Đơn hàng giao nhận của Labo nha khoa được gán cho shipper.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "description": "Mã đơn hàng hiển thị (ví dụ ORD-1024)."
+        },
+        "shipperId": {
+          "type": "string",
+          "description": "UID của shipper được gán xử lý đơn."
+        },
+        "clinicName": {
+          "type": "string",
+          "description": "Tên nha khoa hoặc nhà xe."
+        },
+        "address": {
+          "type": "string",
+          "description": "Địa chỉ giao nhận hoặc bến xe."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Số điện thoại nha khoa hoặc nhà xe."
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["Lấy mẫu", "Giao hàng", "Gửi nhà xe"],
+          "description": "Loại nghiệp vụ giao nhận."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Chờ nhận", "Đã nhận", "Đã lấy mẫu / Đã lấy hàng", "Hoàn thành", "Từ chối"],
+          "description": "Trạng thái xử lý đơn hàng."
+        },
+        "shippingFee": {
+          "type": "integer",
+          "description": "Phí ship hoặc cước xe (VND)."
+        },
+        "codAmount": {
+          "type": "integer",
+          "description": "Số tiền thu hộ COD (VND)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Ghi chú thêm từ văn phòng."
+        },
+        "billImageUrl": {
+          "type": "string",
+          "description": "URL ảnh bill văn phòng xe trên Firebase Storage."
+        },
+        "rejectReason": {
+          "type": "string",
+          "description": "Lý do ngắn khi shipper từ chối đơn."
+        },
+        "lat": {
+          "type": "number",
+          "description": "Vĩ độ điểm đến (nếu có)."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Kinh độ điểm đến (nếu có)."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm hoàn thành đơn (serverTimestamp)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm tạo đơn (serverTimestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm cập nhật gần nhất (serverTimestamp)."
+        }
+      },
+      "required": [
+        "orderCode",
+        "shipperId",
+        "clinicName",
+        "address",
+        "phone",
+        "orderType",
+        "status",
+        "shippingFee",
+        "codAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/shippers/{shipperId}": {
+      "schema": { "$ref": "#/entities/Shipper" },
+      "description": "Hồ sơ shipper, trạng thái khóa, fcmToken và vị trí GPS trực tuyến."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Danh sách đơn hàng giao nhận gán cho shipper."
+    }
+  }
+}

@@ -1,0 +1,155 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isValidShipper(data) {
+      return data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.status in ['Hoạt động', 'Khóa'] &&
+             data.isOnline is bool &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 120)) &&
+             (!('fcmToken' in data) || (data.fcmToken is string && data.fcmToken.size() <= 512)) &&
+             (!('lat' in data) || (data.lat is number && data.lat >= -90 && data.lat <= 90)) &&
+             (!('lng' in data) || (data.lng is number && data.lng >= -180 && data.lng <= 180)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidOrder(data) {
+      return data.orderCode is string && data.orderCode.size() >= 1 && data.orderCode.size() <= 50 &&
+             data.shipperId is string && data.shipperId.size() >= 1 && data.shipperId.size() <= 128 &&
+             data.clinicName is string && data.clinicName.size() >= 1 && data.clinicName.size() <= 150 &&
+             data.address is string && data.address.size() >= 1 && data.address.size() <= 300 &&
+             data.phone is string && data.phone.size() >= 1 && data.phone.size() <= 30 &&
+             data.orderType in ['Lấy mẫu', 'Giao hàng', 'Gửi nhà xe'] &&
+             data.status in ['Chờ nhận', 'Đã nhận', 'Đã lấy mẫu / Đã lấy hàng', 'Hoàn thành', 'Từ chối'] &&
+             data.shippingFee is int && data.shippingFee >= 0 &&
+             data.codAmount is int && data.codAmount >= 0 &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 500)) &&
+             (!('billImageUrl' in data) || (data.billImageUrl is string && data.billImageUrl.size() <= 1000)) &&
+             (!('rejectReason' in data) || (data.rejectReason is string && data.rejectReason.size() <= 300)) &&
+             (!('lat' in data) || (data.lat is number && data.lat >= -90 && data.lat <= 90)) &&
+             (!('lng' in data) || (data.lng is number && data.lng >= -180 && data.lng <= 180)) &&
+             (!('completedAt' in data) || (data.completedAt is timestamp && data.completedAt <= request.time)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /shippers/{shipperId} {
+      allow get: if isSignedIn() && isValidId(shipperId) && (
+        request.auth.uid == shipperId ||
+        existing().uid == request.auth.uid ||
+        (request.auth.token.email_verified == true && existing().email == request.auth.token.email) ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.uid == request.auth.uid ||
+        (request.auth.token.email_verified == true && resource.data.email == request.auth.token.email) ||
+        isAdmin()
+      );
+
+      allow create: if isSignedIn() &&
+                       isValidId(shipperId) &&
+                       request.auth.uid == shipperId &&
+                       incoming().uid == request.auth.uid &&
+                       incoming().status == 'Hoạt động' &&
+                       incoming().keys().hasAll(['uid', 'name', 'status', 'isOnline', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['uid', 'name', 'phone', 'email', 'status', 'fcmToken', 'lat', 'lng', 'isOnline', 'createdAt', 'updatedAt']) &&
+                       isValidShipper(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(shipperId) &&
+                       isValidShipper(incoming()) && (
+                         isAdmin() || (
+                           (request.auth.uid == shipperId || existing().uid == request.auth.uid) &&
+                           existing().status != 'Khóa' &&
+                           incoming().uid == existing().uid &&
+                           incoming().status == existing().status &&
+                           incoming().createdAt == existing().createdAt && (
+                             // Action 1: Refresh FCM token
+                             incoming().diff(existing()).affectedKeys().hasOnly(['fcmToken', 'updatedAt']) ||
+                             // Action 2: Online/Offline shift toggle + GPS location
+                             incoming().diff(existing()).affectedKeys().hasOnly(['isOnline', 'lat', 'lng', 'updatedAt']) ||
+                             incoming().diff(existing()).affectedKeys().hasOnly(['isOnline', 'updatedAt']) ||
+                             incoming().diff(existing()).affectedKeys().hasOnly(['lat', 'lng', 'updatedAt'])
+                           )
+                         )
+                       );
+
+      allow delete: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow get: if isSignedIn() && isValidId(orderId) && (existing().shipperId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.shipperId == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       isValidOrder(incoming()) &&
+                       incoming().keys().hasAll(['orderCode', 'shipperId', 'clinicName', 'address', 'phone', 'orderType', 'status', 'shippingFee', 'codAmount', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['orderCode', 'shipperId', 'clinicName', 'address', 'phone', 'orderType', 'status', 'shippingFee', 'codAmount', 'note', 'billImageUrl', 'rejectReason', 'lat', 'lng', 'completedAt', 'createdAt', 'updatedAt']) &&
+                       (isAdmin() || (incoming().shipperId == request.auth.uid && incoming().status == 'Chờ nhận'));
+
+      allow update: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       isValidOrder(incoming()) && (
+                         isAdmin() || (
+                           existing().shipperId == request.auth.uid &&
+                           incoming().shipperId == existing().shipperId &&
+                           incoming().createdAt == existing().createdAt &&
+                           existing().status != 'Hoàn thành' &&
+                           existing().status != 'Từ chối' && (
+                             // Action 1: Accept order (Chờ nhận -> Đã nhận)
+                             (existing().status == 'Chờ nhận' &&
+                              incoming().status == 'Đã nhận' &&
+                              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+                             // Action 2: Mark picked up (Đã nhận -> Đã lấy mẫu / Đã lấy hàng)
+                             (existing().status == 'Đã nhận' &&
+                              incoming().status == 'Đã lấy mẫu / Đã lấy hàng' &&
+                              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+                             // Action 3: Complete order (Đã nhận or Đã lấy mẫu / Đã lấy hàng -> Hoàn thành)
+                             ((existing().status == 'Đã nhận' || existing().status == 'Đã lấy mẫu / Đã lấy hàng') &&
+                              incoming().status == 'Hoàn thành' &&
+                              'completedAt' in incoming() &&
+                              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'completedAt', 'updatedAt'])) ||
+                             // Action 4: Reject order with reason
+                             (incoming().status == 'Từ chối' &&
+                              'rejectReason' in incoming() &&
+                              incoming().rejectReason.size() >= 1 &&
+                              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'rejectReason', 'updatedAt'])) ||
+                             // Action 5: Attach/update bill image URL from Firebase Storage
+                             incoming().diff(existing()).affectedKeys().hasOnly(['billImageUrl', 'updatedAt'])
+                           )
+                         )
+                       );
+
+      allow delete: if isAdmin();
+    }
+  }
+}

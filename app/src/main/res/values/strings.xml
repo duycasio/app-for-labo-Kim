@@ -1,0 +1,70 @@
+<resources>
+    <string name="app_name">Labo Shipper</string>
+
+    <!-- Login & Account -->
+    <string name="login_title">Labo Shipper</string>
+    <string name="login_subtitle">Ứng dụng giao nhận Labo nha khoa</string>
+    <string name="login_email_label">Email</string>
+    <string name="login_email_placeholder">shipper@labo.vn</string>
+    <string name="login_password_label">Mật khẩu</string>
+    <string name="login_password_placeholder">Nhập mật khẩu</string>
+    <string name="login_submit_cta">Đăng nhập</string>
+    <string name="login_checking">Đang kiểm tra tài khoản shipper…</string>
+    <string name="login_locked_message">Tài khoản đang bị khóa, vui lòng liên hệ văn phòng</string>
+    <string name="login_not_registered_title">Chưa có hồ sơ Shipper</string>
+    <string name="login_not_registered_message">Không tìm thấy thông tin shipper trong hệ thống. Vui lòng liên hệ văn phòng Labo để kiểm tra tài khoản.</string>
+    <string name="login_sign_out">Đăng xuất</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_new_orders">Đơn mới</string>
+    <string name="tab_active_orders">Đang đi</string>
+    <string name="tab_history">Lịch sử</string>
+    <string name="tab_settings">Quyền &amp; Chuông</string>
+
+    <!-- Online / Shift -->
+    <string name="shift_online">TRỰC TUYẾN</string>
+    <string name="shift_offline">NGHỈ CA</string>
+    <string name="shift_online_desc">Đang chia sẻ vị trí GPS trực tiếp với văn phòng</string>
+    <string name="shift_offline_desc">Bật Trực tuyến khi bắt đầu ca chạy xe</string>
+
+    <!-- Orders -->
+    <string name="order_accept">Nhận đơn</string>
+    <string name="order_reject">Từ chối</string>
+    <string name="order_picked_up">Đã lấy hàng</string>
+    <string name="order_delivered">Đã giao hàng</string>
+    <string name="order_complete">Hoàn thành (Đã về VP)</string>
+    <string name="order_directions">Chỉ đường Google Maps</string>
+    <string name="order_directions_back_to_labo">Chỉ đường quay về Văn phòng Labo</string>
+    <string name="order_call">Gọi điện</string>
+    <string name="order_reject_dialog_title">Từ chối đơn hàng</string>
+    <string name="order_reject_reason_hint">Nhập lý do ngắn gửi về văn phòng…</string>
+    <string name="order_cod_label">Thu hộ COD</string>
+    <string name="order_shipping_fee_label">Phí ship / Cước xe</string>
+
+    <!-- Alarm & Notifications -->
+    <string name="test_alarm_cta">Test thử chuông keng &amp; cuộc gọi</string>
+    <string name="stop_alarm_cta">Tắt chuông báo</string>
+    <string name="alarm_channel_name">Báo đơn hàng mới (Khẩn cấp)</string>
+    <string name="alarm_channel_desc">Âm thanh chuông keng lớn và bật sáng màn hình khi có đơn mới</string>
+    <string name="location_channel_name">Theo dõi vị trí &amp; Đơn hàng</string>
+    <string name="location_channel_desc">Chạy ngầm lắng nghe đơn mới tức thì và cập nhật GPS khi Trực tuyến</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">Thiết lập quyền để nhảy màn hình như cuộc gọi</string>
+    <string name="perm_subtitle">Bật đầy đủ các quyền dưới đây để app luôn bật sáng màn hình, nổ chuông keng và nhảy màn hình ngay cả khi khóa máy hoặc dùng Google Maps.</string>
+    <string name="perm_notif_title">1. Quyền Thông báo</string>
+    <string name="perm_notif_desc">Nhận cảnh báo đơn mới ngay lập tức</string>
+    <string name="perm_overlay_title">2. Hiển thị trên ứng dụng khác</string>
+    <string name="perm_overlay_desc">Tự động nhảy màn hình nhận đơn đè lên Google Maps hoặc màn hình chính</string>
+    <string name="perm_fullscreen_title">3. Cảnh báo toàn màn hình (Lock Screen)</string>
+    <string name="perm_fullscreen_desc">Bật sáng màn hình và đè lên màn hình khóa như cuộc gọi Zalo</string>
+    <string name="perm_loc_fg_title">4. Vị trí chính xác (GPS)</string>
+    <string name="perm_loc_fg_desc">Cập nhật tọa độ cho văn phòng khi chạy xe</string>
+    <string name="perm_loc_bg_title">5. Vị trí chạy nền (Luôn cho phép)</string>
+    <string name="perm_loc_bg_desc">Giữ GPS hoạt động khi mở Google Maps hoặc tắt màn hình</string>
+    <string name="perm_battery_title">6. Tắt tối ưu hóa pin</string>
+    <string name="perm_battery_desc">Ngăn hệ thống tự tắt lắng nghe đơn hàng khi chạy ngầm</string>
+    <string name="perm_granted">Đã bật</string>
+    <string name="perm_grant_cta">Bật ngay</string>
+    <string name="perm_open_settings">Mở cài đặt</string>
+</resources>

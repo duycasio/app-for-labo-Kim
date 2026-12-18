@@ -1,0 +1,6 @@
+{
+  "name": "Labo Shipper",
+  "description": "Ứng dụng giao nhận cho Shipper Labo nha khoa: nhận đơn realtime, chuông báo đơn mới, chia sẻ vị trí GPS và quản lý COD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
